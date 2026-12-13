@@ -6,7 +6,8 @@ class TokenType(Enum):
     TokenType is an Enum class how stores interpreter's tokens.
     """
 
-    NUMBER = "NUMBER"
+    INT = "INT"
+    FLOAT = "FLOAT"
     PLUS = "PLUS"
     MINUS = "MINUS"
     STAR = "STAR"
