@@ -13,3 +13,19 @@ class TokenType(Enum):
     STAR = "STAR"
     SLASH = "SLASH"
     PERCENT = "PERCENT"
+
+
+@dataclass
+class Token:
+    """
+    Token is a dataclass how stores a token's data.
+
+    Attributes:
+        value: Value of the token. like: '+', '12'.
+        type: Type of the token. Its a TokenType like: 'TokenType.INT'.
+        column: Location of the token in line.
+    """
+
+    value: str
+    type: TokenType
+    column: int
