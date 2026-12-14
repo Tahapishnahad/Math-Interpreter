@@ -19,3 +19,10 @@ class Lexer:
         """
 
         return self.source[self.position]
+
+    def is_at_end(self):
+        """
+        Returns True when 'position' is at the end of source.
+        """
+        
+        return self.position == len(self.source) - 1
