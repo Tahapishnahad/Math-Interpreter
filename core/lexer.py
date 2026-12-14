@@ -44,3 +44,7 @@ class Lexer:
         """
         
         return self.position == len(self.source)
+
+    def skip_whitespace(self):
+        while not self.is_at_end() and self.peek() in (" ", "\t"):
+            self.advance()
