@@ -7,22 +7,37 @@ class Lexer:
 
         Arguments:
             source: The math source line who we want to tokenize it.
-            position: The position of line. For example: "Hello" -> position of 'H' -> 1
+            tokens: Tokens who must get generated.
+            column: The column of line. For example: "Hello" -> column of 'H' -> 1
         """
 
         self.source = source
-        self.position = 0
+        self.tokens: list[Token] = []
+        self.column = 0
+
+    def advance(self):
+        """
+        Advances column and returns token.
+        """
+
+        if self.is_at_end():
+            return None
+
+        token = self.peek()
+        self.column += 1
+
+        return token
 
     def peek(self):
         """
-        Returns current character.
+        Returns current character.                                                                                                                                                                                  
         """
 
-        return self.source[self.position]
+        return self.source[self.column] if not self.is_at_end() else None
 
     def is_at_end(self):
         """
-        Returns True when 'position' is at the end of source.
+        Returns True when 'column' is at the end of source.
         """
         
-        return self.position == len(self.source) - 1
+        return self.column == len(self.source)

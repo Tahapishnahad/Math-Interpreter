@@ -1,18 +1,19 @@
 from core.lexer import Lexer
+from core.tokens import TokenType, Token
 
 
 def test_lexer_stores_values_truly():
     lexer = Lexer("2 + 3")
 
     assert lexer.source == "2 + 3"                      
-    assert lexer.position == 0
+    assert lexer.column == 0
 
 
 def test_peek_returns_value():
     lexer = Lexer("2 + 3")
 
     assert lexer.source == "2 + 3" 
-    assert lexer.position == 0
+    assert lexer.column == 0
     assert lexer.peek() == "2"
 
 
@@ -20,14 +21,21 @@ def test_is_at_end_returns_false():
     lexer = Lexer("2 + 3")
 
     assert lexer.source == "2 + 3" 
-    assert lexer.position == 0
+    assert lexer.column == 0
     assert not lexer.is_at_end()
 
 
 def test_is_at_end_returns_false():
     lexer = Lexer("2 + 3")
-    lexer.position = len("2 + 3") -1
+    lexer.column = len("2 + 3")
 
     assert lexer.source == "2 + 3" 
-    assert lexer.position == 4
+    assert lexer.column == 5
     assert lexer.is_at_end()
+
+def test_advance():
+    lexer = Lexer("2 + 3")
+
+    assert lexer.column == 0
+    assert lexer.advance() == "2"
+    assert lexer.column == 1
