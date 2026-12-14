@@ -1,7 +1,7 @@
 from core.tokens import Token, TokenType
 
 class Lexer:
-    def __init__(self, source):
+    def __init__(self, source: str):
         """
         Initialize Lexer class instance variables.
 
@@ -12,3 +12,10 @@ class Lexer:
 
         self.source = source
         self.position = 0
+
+    def peek(self):
+        """
+        Returns current character.
+        """
+
+        return self.source[self.position]
