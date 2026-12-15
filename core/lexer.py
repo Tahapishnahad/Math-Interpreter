@@ -46,5 +46,16 @@ class Lexer:
         return self.position == len(self.source)
 
     def skip_whitespace(self):
+        """
+        Skips white spaces
+        """
+
         while not self.is_at_end() and self.peek() in (" ", "\t"):
             self.advance()
+
+    def is_digit(self):
+        """
+        Checks is current character a digit.
+        """
+
+        return self.peek() in "0987654321" if not self.is_at_end() else None

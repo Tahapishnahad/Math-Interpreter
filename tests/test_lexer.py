@@ -51,3 +51,8 @@ def test_skip_whitespace():
     assert lexer.column == 3
     assert lexer.position == 2
     assert not lexer.is_at_end()
+
+def test_is_digit():
+    lexer = Lexer("3")
+
+    assert lexer.is_digit()
