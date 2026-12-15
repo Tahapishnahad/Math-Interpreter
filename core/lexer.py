@@ -17,6 +17,34 @@ class Lexer:
         self.position = 0
         self.column = 1
 
+    def read_number(self):
+        """
+        Reades an int or a float and returns it.
+
+        Note: No lexing! just reading a number.
+        """
+
+        is_dot_used = False
+        result = ""
+
+        while not self.is_at_end():
+            if self.is_digit():
+                result += self.read_int()
+
+            elif self.peek() == ".":
+
+                if is_dot_used:
+                    raise ValueError("Can't use a dot in number twice.") # Will be changed with special errors.
+
+                result += "."
+                self.advance()
+                is_dot_used = True
+
+            elif self.peek() not in "1234567890.":
+                break
+
+        return result
+
     def read_int(self):
         """
         Reads an integer and returns it as a str
@@ -27,6 +55,8 @@ class Lexer:
         while not self.is_at_end():
             if self.is_digit():
                 result += self.advance()
+            else:
+                break
 
         return result
 

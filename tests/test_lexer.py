@@ -1,3 +1,5 @@
+import pytest
+
 from core.lexer import Lexer
 from core.tokens import TokenType, Token
 
@@ -35,6 +37,7 @@ def test_is_at_end_returns_false():
     assert lexer.source == "2 + 3" 
     assert lexer.is_at_end()
 
+
 def test_advance():
     lexer = Lexer("2 + 3")
 
@@ -44,6 +47,7 @@ def test_advance():
     assert lexer.column == 2
     assert lexer.position == 1
 
+
 def test_skip_whitespace():
     lexer = Lexer("  1")
     lexer.skip_whitespace()
@@ -52,10 +56,12 @@ def test_skip_whitespace():
     assert lexer.position == 2
     assert not lexer.is_at_end()
 
+
 def test_is_digit():
     lexer = Lexer("3")
 
     assert lexer.is_digit()
+
 
 def test_read_int():
     lexer = Lexer("234")
@@ -63,3 +69,62 @@ def test_read_int():
     assert lexer.read_int() == "234"
     assert lexer.position == 3
     assert lexer.column == 4
+
+
+def test_read_number():
+    lexer = Lexer("322")
+
+    assert lexer.read_number() == "322"
+    assert lexer.position == 3
+    assert lexer.column == 4
+
+
+def test_read_number_breaks_with_invalid_type_in_an_int():
+    lexer = Lexer("322i")
+
+    assert lexer.read_number() == "322"
+    assert lexer.position == 3
+    assert lexer.column == 4
+
+
+def test_read_number_breaks_with_invalid_type_in_an_dot():
+    lexer = Lexer("322.3")
+
+    assert lexer.read_number() == "322.3"
+    assert lexer.position == 5
+    assert lexer.column == 6
+
+
+def test_read_number_breaks_with_invalid_type_in_an_dot():
+    lexer = Lexer("322.3")
+
+    assert lexer.read_number() == "322.3"
+    assert lexer.position == 5
+    assert lexer.column == 6
+
+
+def test_read_number_with_a_dot():
+    lexer = Lexer("322.3")
+
+    assert lexer.read_number() == "322.3"
+    assert lexer.position == 5
+    assert lexer.column == 6
+
+
+def test_read_number_with_two_dots():
+    lexer = Lexer("322..3")
+
+    with pytest.raises(ValueError):
+        assert lexer.read_number()
+
+    lexer = Lexer("322.3.")
+
+    with pytest.raises(ValueError):
+        assert lexer.read_number()
+
+def test_read_number_with_dots_and_incalid_characters():
+    lexer = Lexer("234.3char")
+
+    assert lexer.read_number() == "234.3"
+    assert lexer.position == 5
+    assert lexer.column == 6
