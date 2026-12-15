@@ -18,6 +18,10 @@ class Lexer:
         self.column = 1
 
     def read_int(self):
+        """
+        Reads an integer and returns it as a str
+        """
+
         result = ""
 
         while not self.is_at_end():
