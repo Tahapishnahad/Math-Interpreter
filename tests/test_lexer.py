@@ -56,3 +56,10 @@ def test_is_digit():
     lexer = Lexer("3")
 
     assert lexer.is_digit()
+
+def test_read_int():
+    lexer = Lexer("234")
+
+    assert lexer.read_int() == "234"
+    assert lexer.position == 3
+    assert lexer.column == 4

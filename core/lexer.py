@@ -17,6 +17,15 @@ class Lexer:
         self.position = 0
         self.column = 1
 
+    def read_int(self):
+        result = ""
+
+        while not self.is_at_end():
+            if self.is_digit():
+                result += self.advance()
+
+        return result
+
     def advance(self):
         """
         Advances column and returns token.
