@@ -49,11 +49,8 @@ class Lexer:
 
         result = ""
 
-        while not self.is_at_end():
-            if self.is_digit():
-                result += self.advance()
-            else:
-                break
+        while self.is_digit():
+            result += self.advance()
 
         return result
 
