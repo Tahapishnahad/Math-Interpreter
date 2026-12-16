@@ -27,7 +27,7 @@ class Lexer:
         is_dot_used = False
         result = ""
 
-        while not self.is_at_end():
+        while self.is_digit() or self.peek() == ".":
             if self.is_digit():
                 result += self.read_int()
 
@@ -39,9 +39,6 @@ class Lexer:
                 result += "."
                 self.advance()
                 is_dot_used = True
-
-            elif self.peek() not in "1234567890.":
-                break
 
         return result
 
