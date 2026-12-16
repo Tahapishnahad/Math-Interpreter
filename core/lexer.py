@@ -17,6 +17,25 @@ class Lexer:
         self.position = 0
         self.column = 1
 
+    def scan_number(self):
+        column = self.column
+        print(column)
+        number = self.read_number()
+
+        if "." in number:
+            return Token(
+                value=number,
+                type=TokenType.FLOAT,
+                column=column
+            )
+
+        return Token(
+            value=number,
+            type=TokenType.INT,
+            column=column
+        )
+
+
     def read_number(self):
         """
         Reades an int or a float and returns it.

@@ -122,9 +122,52 @@ def test_read_number_with_two_dots():
     with pytest.raises(ValueError):
         assert lexer.read_number()
 
+
 def test_read_number_with_dots_and_incalid_characters():
     lexer = Lexer("234.3char")
 
     assert lexer.read_number() == "234.3"
     assert lexer.position == 5
     assert lexer.column == 6
+
+
+def test_scan_number():
+    lexer = Lexer("23")
+    num = lexer.scan_number()
+
+    assert isinstance(num, Token)
+    assert isinstance(num.type, TokenType)
+    assert isinstance(num.column, int)
+    assert isinstance(num.value, str)
+
+    assert num.column == 1
+    assert num.value == "23"
+    assert num.type == TokenType.INT
+
+
+def test_scan_number_with_float_value():
+    lexer = Lexer("3.14")
+    num = lexer.scan_number()
+
+    assert isinstance(num, Token)
+    assert isinstance(num.type, TokenType)
+    assert isinstance(num.column, int)
+    assert isinstance(num.value, str)
+
+    assert num.column == 1
+    assert num.type == TokenType.FLOAT
+    assert num.value == "3.14"
+
+
+def test_scan_number_with_invalid_datas():
+    lexer = Lexer("3hello2hello")
+    num = lexer.scan_number()
+
+    assert isinstance(num, Token)
+    assert isinstance(num.type, TokenType)
+    assert isinstance(num.column, int)
+    assert isinstance(num.value, str)
+
+    assert num.column == 1
+    assert num.type == TokenType.INT
+    assert num.value == "3"
