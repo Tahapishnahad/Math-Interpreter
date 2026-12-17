@@ -18,3 +18,13 @@ class LexicalMathError(MainMathError):
             message=f"{token_value!r} is an invalid token.",
             column=column
         )
+
+    @classmethod
+    def double_dots_used_in_float_token(
+        cls,
+        column
+    ):
+        return cls(
+            message="can not use two '.' in a float token.",
+            column=column
+        )
