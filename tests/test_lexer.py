@@ -171,3 +171,49 @@ def test_scan_number_with_invalid_datas():
     assert num.column == 1
     assert num.type == TokenType.INT
     assert num.value == "3"
+
+def test_scan_with_int():
+    lexer = Lexer("abc234abc")
+    lexer.scan()
+    generated_tokens = lexer.tokens
+    expected_token = Token(
+        value="234",
+        type=TokenType.INT,
+        column=4
+    )
+
+    assert expected_token in generated_tokens
+
+
+def test_scan_with_float():
+    lexer = Lexer("abc234.3abc")
+    lexer.scan()
+    generated_tokens = lexer.tokens
+    expected_token = Token(
+        value="234.3",
+        type=TokenType.FLOAT,
+        column=4
+    )
+
+    assert expected_token in generated_tokens
+
+
+def test_scan_with_multiple_numbers():
+    lexer = Lexer("a23a4.3a")
+    lexer.scan()
+    generated_tokens = lexer.tokens
+    expected_tokens = [
+        Token(
+            value="23",
+            type=TokenType.INT,
+            column=2
+        ),
+
+        Token(
+            value="4.3",
+            type=TokenType.FLOAT,
+            column=5
+        )
+    ]
+
+    assert any(map(lambda v: v in expected_tokens, generated_tokens))

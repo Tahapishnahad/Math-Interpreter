@@ -17,9 +17,18 @@ class Lexer:
         self.position = 0
         self.column = 1
 
+    def scan(self):
+        while not self.is_at_end():
+            if self.is_digit():
+                self.tokens.append(
+                    self.scan_number()
+                )
+
+            else:
+                self.advance()
+
     def scan_number(self):
         column = self.column
-        print(column)
         number = self.read_number()
 
         if "." in number:
