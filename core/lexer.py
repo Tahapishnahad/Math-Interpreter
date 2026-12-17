@@ -1,4 +1,5 @@
 from core.tokens import Token, TokenType
+from core.errors import LexicalMathError
 
 OPERATORS = {
     "+",
@@ -44,7 +45,10 @@ class Lexer:
                 )
 
             else:
-                self.advance() # Should be replaced with error
+                raise LexicalMathError.invalid_token(
+                    token_value=self.peek(),
+                    column=self.column
+                )
 
     def scan_operator(self):
         match self.peek():

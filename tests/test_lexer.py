@@ -2,6 +2,7 @@ import pytest
 
 from core.lexer import Lexer
 from core.tokens import TokenType, Token
+from core.errors import LexicalMathError
 
 
 def test_lexer_stores_values_truly():
@@ -173,33 +174,33 @@ def test_scan_number_with_invalid_datas():
     assert num.value == "3"
 
 def test_scan_with_int():
-    lexer = Lexer("abc234abc")
+    lexer = Lexer("+234+")
     lexer.scan()
     generated_tokens = lexer.tokens
     expected_token = Token(
         value="234",
         type=TokenType.INT,
-        column=4
+        column=2
     )
 
     assert expected_token in generated_tokens
 
 
 def test_scan_with_float():
-    lexer = Lexer("abc234.3abc")
+    lexer = Lexer("-234.3-")
     lexer.scan()
     generated_tokens = lexer.tokens
     expected_token = Token(
         value="234.3",
         type=TokenType.FLOAT,
-        column=4
+        column=2
     )
 
     assert expected_token in generated_tokens
 
 
 def test_scan_with_multiple_numbers():
-    lexer = Lexer("a23a4.3a")
+    lexer = Lexer("-23-4.3-")
     lexer.scan()
     generated_tokens = lexer.tokens
     expected_tokens = [
@@ -212,7 +213,7 @@ def test_scan_with_multiple_numbers():
         Token(
             value="4.3",
             type=TokenType.FLOAT,
-            column=5
+            column=4
         )
     ]
 
@@ -288,4 +289,17 @@ def test_scan_operators(source, op_token):
 
     assert op_token in generated_tokens
 
-    
+@pytest.mark.parametrize(
+    ("source", "invalid_token_value", "column"),
+    [
+        ("23a", "a", 3),
+        ("2 + 4 * 32 - 45 # 30", "#", 17)
+    ]
+)
+def test_scan_raises_with_invalid_token(source, invalid_token_value, column):
+    lexer = Lexer(source)
+
+    with pytest.raises(LexicalMathError) as exc:
+        lexer.scan()
+
+    assert str(exc.value) == f"LexicalMathError at column {column}: {invalid_token_value!r} is an invalid token."
