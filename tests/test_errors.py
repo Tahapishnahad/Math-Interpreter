@@ -1,4 +1,7 @@
-from core.errors import MainMathError
+from core.errors import (
+    MainMathError,
+    LexicalMathError
+)
 
 
 def test_math_error():
@@ -8,5 +11,15 @@ def test_math_error():
     )
 
     assert error.message == "Some error"
-    assert str(error) == "MainMathError: MainMathError at col -> 3: Some error"
+    assert str(error) == "MainMathError at column 3: Some error"
+    assert error.column == 3
+
+def test_lexical_math_error():
+    error = LexicalMathError(
+        message="Some error",
+        column=3
+    )
+
+    assert error.message == "Some error"
+    assert str(error) == "LexicalMathError at column 3: Some error"
     assert error.column == 3
