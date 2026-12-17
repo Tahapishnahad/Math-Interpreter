@@ -217,3 +217,75 @@ def test_scan_with_multiple_numbers():
     ]
 
     assert any(map(lambda v: v in expected_tokens, generated_tokens))
+
+
+def test_scan_skips_white_spaces():
+    lexer = Lexer("   234.3   ")
+    lexer.scan()
+    generated_tokens = lexer.tokens
+    expected_token = Token(
+        value="234.3",
+        type=TokenType.FLOAT,
+        column=4
+    )
+
+    assert expected_token in generated_tokens
+
+
+@pytest.mark.parametrize(
+    ("source", "op_token"),
+    [
+        (
+            "2 + 3",
+            Token(
+                value="+",
+                type=TokenType.PLUS,
+                column=3
+            )
+        ),
+
+        (
+            "2 - 3",
+            Token(
+                value="-",
+                type=TokenType.MINUS,
+                column=3
+            )
+        ),
+
+        (
+            "2 * 3",
+            Token(
+                value="*",
+                type=TokenType.STAR,
+                column=3
+            )
+        ),
+
+        (
+            "2 / 3",
+            Token(
+                value="/",
+                type=TokenType.SLASH,
+                column=3
+            )
+        ),
+
+        (
+            "2 % 3",
+            Token(
+                value="%",
+                type=TokenType.PERCENT,
+                column=3
+            )
+        )
+    ]
+)
+def test_scan_operators(source, op_token):
+    lexer = Lexer(source)
+    lexer.scan()
+    generated_tokens = lexer.tokens
+
+    assert op_token in generated_tokens
+
+    

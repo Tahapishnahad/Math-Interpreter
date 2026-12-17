@@ -1,5 +1,14 @@
 from core.tokens import Token, TokenType
 
+OPERATORS = {
+    "+",
+    "-",
+    "*",
+    "/",
+    "%"
+}
+
+
 class Lexer:
     def __init__(self, source: str):
         """
@@ -19,13 +28,71 @@ class Lexer:
 
     def scan(self):
         while not self.is_at_end():
+            self.skip_whitespace()
+
+            if self.is_at_end():
+                break
+
             if self.is_digit():
-                self.tokens.append(
+                self.add_token(
                     self.scan_number()
                 )
 
+            elif self.is_operator():
+                self.add_token(
+                    self.scan_operator()
+                )
+
             else:
-                self.advance()
+                self.advance() # Should be replaced with error
+
+    def scan_operator(self):
+        match self.peek():
+            case "+":
+                return self.use_token(
+                    Token(
+                        value="+",
+                        type=TokenType.PLUS,
+                        column=self.column
+                    )
+                )
+
+            case "-":
+                return self.use_token(
+                    Token(
+                        value="-",
+                        type=TokenType.MINUS,
+                        column=self.column
+                    )
+                )
+
+            case "*":
+                return self.use_token(
+                    Token(
+                        value="*",
+                        type=TokenType.STAR,
+                        column=self.column
+                    )
+                )
+
+            case "/":
+                return self.use_token(
+                    Token(
+                        value="/",
+                        type=TokenType.SLASH,
+                        column=self.column
+                    )
+                )
+
+            case "%":
+                return self.use_token(
+                    Token(
+                        value="%",
+                        type=TokenType.PERCENT,
+                        column=self.column
+                    )
+                )
+
 
     def scan_number(self):
         column = self.column
@@ -120,7 +187,24 @@ class Lexer:
 
     def is_digit(self):
         """
-        Checks is current character a digit.
+        Checks if current character a digit.
         """
 
         return self.peek() in "0987654321" if not self.is_at_end() else None
+
+    def is_operator(self):
+        """
+        Checks if current character in operators.
+        """
+
+        return self.peek() in OPERATORS
+
+    def add_token(self, token: Token):
+        self.tokens.append(
+            token
+        )
+
+    def use_token(self, token: Token):
+        self.advance()
+
+        return token
