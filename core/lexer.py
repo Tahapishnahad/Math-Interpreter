@@ -133,7 +133,9 @@ class Lexer:
             elif self.peek() == ".":
 
                 if is_dot_used:
-                    raise ValueError("Can't use a dot in number twice.") # Will be changed with special errors.
+                    raise LexicalMathError.double_dots_used_in_float_token(
+                        column=self.column
+                    )
 
                 result += "."
                 self.advance()

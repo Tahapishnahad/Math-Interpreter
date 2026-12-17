@@ -115,13 +115,17 @@ def test_read_number_with_a_dot():
 def test_read_number_with_two_dots():
     lexer = Lexer("322..3")
 
-    with pytest.raises(ValueError):
+    with pytest.raises(LexicalMathError) as exc:
         assert lexer.read_number()
 
     lexer = Lexer("322.3.")
 
-    with pytest.raises(ValueError):
+    assert str(exc.value) == "LexicalMathError at column 5: can not use two '.' in a float token."
+
+    with pytest.raises(LexicalMathError) as exc:
         assert lexer.read_number()
+
+    assert str(exc.value) == "LexicalMathError at column 6: can not use two '.' in a float token."
 
 
 def test_read_number_with_dots_and_incalid_characters():
