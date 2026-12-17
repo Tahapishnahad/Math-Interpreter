@@ -11,3 +11,10 @@ class MainMathError(Exception):
 class LexicalMathError(MainMathError):
     def __init__(self, message, column):
         super().__init__(message, column)
+
+    @classmethod
+    def invalid_token(cls, token_value, column):
+        return cls(
+            message=f"{token_value!r} is an invalid token.",
+            column=column
+        )
