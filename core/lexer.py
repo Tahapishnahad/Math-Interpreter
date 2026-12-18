@@ -50,6 +50,8 @@ class Lexer:
                     column=self.column
                 )
 
+        return self.tokens
+
     def scan_operator(self):
         match self.peek():
             case "+":

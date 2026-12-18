@@ -179,8 +179,7 @@ def test_scan_number_with_invalid_datas():
 
 def test_scan_with_int():
     lexer = Lexer("+234+")
-    lexer.scan()
-    generated_tokens = lexer.tokens
+    generated_tokens = lexer.scan()
     expected_token = Token(
         value="234",
         type=TokenType.INT,
@@ -192,8 +191,7 @@ def test_scan_with_int():
 
 def test_scan_with_float():
     lexer = Lexer("-234.3-")
-    lexer.scan()
-    generated_tokens = lexer.tokens
+    generated_tokens = lexer.scan()
     expected_token = Token(
         value="234.3",
         type=TokenType.FLOAT,
@@ -205,8 +203,7 @@ def test_scan_with_float():
 
 def test_scan_with_multiple_numbers():
     lexer = Lexer("-23-4.3-")
-    lexer.scan()
-    generated_tokens = lexer.tokens
+    generated_tokens = lexer.scan()
     expected_tokens = [
         Token(
             value="23",
@@ -226,8 +223,7 @@ def test_scan_with_multiple_numbers():
 
 def test_scan_skips_white_spaces():
     lexer = Lexer("   234.3   ")
-    lexer.scan()
-    generated_tokens = lexer.tokens
+    generated_tokens = lexer.scan()
     expected_token = Token(
         value="234.3",
         type=TokenType.FLOAT,
@@ -288,8 +284,7 @@ def test_scan_skips_white_spaces():
 )
 def test_scan_operators(source, op_token):
     lexer = Lexer(source)
-    lexer.scan()
-    generated_tokens = lexer.tokens
+    generated_tokens = lexer.scan()
 
     assert op_token in generated_tokens
 
@@ -307,3 +302,215 @@ def test_scan_raises_with_invalid_token(source, invalid_token_value, column):
         lexer.scan()
 
     assert str(exc.value) == f"LexicalMathError at column {column}: {invalid_token_value!r} is an invalid token."
+
+
+# Integrated Test
+
+@pytest.mark.parametrize(
+    ("source", "expected_tokens"),
+    [
+        (
+            "2 + 3",
+            [
+                Token(
+                    value="2",
+                    type=TokenType.INT,
+                    column=1
+                ),
+
+                Token(
+                    value="+",
+                    type=TokenType.PLUS,
+                    column=3
+                ),
+
+                Token(
+                    value="3",
+                    type= TokenType.INT,
+                    column=5
+                )
+            ]
+        ),
+
+        (
+            " 2 - 3",
+            [
+                Token(
+                    value="2",
+                    type=TokenType.INT,
+                    column=2
+                ),
+
+                Token(
+                    value="-",
+                    type=TokenType.MINUS,
+                    column=4
+                ),
+
+                Token(
+                    value="3",
+                    type= TokenType.INT,
+                    column=6
+                )
+            ]
+        ),
+
+        (
+            "2   *  3",
+            [
+                Token(
+                    value="2",
+                    type=TokenType.INT,
+                    column=1
+                ),
+
+                Token(
+                    value="*",
+                    type=TokenType.STAR,
+                    column=5
+                ),
+
+                Token(
+                    value="3",
+                    type= TokenType.INT,
+                    column=8
+                )
+            ]
+        ),
+
+        (
+            "2  / 3  ",
+            [
+                Token(
+                    value="2",
+                    type=TokenType.INT,
+                    column=1
+                ),
+
+                Token(
+                    value="/",
+                    type=TokenType.SLASH,
+                    column=4
+                ),
+
+                Token(
+                    value="3",
+                    type= TokenType.INT,
+                    column=6
+                )
+            ]
+        ),
+
+        (
+            "2   % 3",
+            [
+                Token(
+                    value="2",
+                    type=TokenType.INT,
+                    column=1
+                ),
+
+                Token(
+                    value="%",
+                    type=TokenType.PERCENT,
+                    column=5
+                ),
+
+                Token(
+                    value="3",
+                    type= TokenType.INT,
+                    column=7
+                )
+            ]
+        ),
+
+        (
+            "25.6 % 4 - 13",
+            [
+                Token(
+                    value="25.6",
+                    type=TokenType.FLOAT,
+                    column=1
+                ),
+
+                Token(
+                    value="%",
+                    type=TokenType.PERCENT,
+                    column=6
+                ),
+
+                Token(
+                    value="4",
+                    type= TokenType.INT,
+                    column=8
+                ),
+
+                Token(
+                    value="-",
+                    type= TokenType.MINUS,
+                    column=10
+                ),
+
+                Token(
+                    value="13",
+                    type= TokenType.INT,
+                    column=12
+                ),
+            ]
+        ),
+
+        (
+            "12 12.2 + - * / %",
+            [
+                Token(
+                    value="12",
+                    type=TokenType.INT,
+                    column=1
+                ),
+
+                Token(
+                    value="12.2",
+                    type=TokenType.FLOAT,
+                    column=4
+                ),
+
+                Token(
+                    value="+",
+                    type= TokenType.PLUS,
+                    column=9
+                ),
+
+                Token(
+                    value="-",
+                    type= TokenType.MINUS,
+                    column=11
+                ),
+
+                Token(
+                    value="*",
+                    type= TokenType.STAR,
+                    column=13
+                ),
+
+                Token(
+                    value="/",
+                    type=TokenType.SLASH,
+                    column=15
+                ),
+
+                Token(
+                    value="%",
+                    type=TokenType.PERCENT,
+                    column=17
+                )
+            ]
+        ),
+
+
+    ]
+)
+def test_lexer(source, expected_tokens):
+    lexer = Lexer(source)
+    tokens = lexer.scan()
+
+    assert expected_tokens == tokens
