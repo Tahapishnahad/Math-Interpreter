@@ -22,6 +22,7 @@ class Expression:
 
     column: ColumnLocation
 
+
 class Line:
     """
     The line who we need to execute.
@@ -31,3 +32,14 @@ class Line:
     """
 
     expression: Expression
+
+
+class NumberLiteral:
+    """
+    A Number.
+
+    Attributes:
+        number: The number
+    """
+
+    number: int
