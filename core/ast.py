@@ -46,7 +46,7 @@ class NumberLiteral(Expression):
         number: The number
     """
 
-    number: int
+    value: int
 
 
 @dataclass
