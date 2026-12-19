@@ -29,3 +29,18 @@ def test_line():
 
     assert line.expression.column.column == 3
     assert line.expression.value == 20
+
+
+def test_number_literal():
+    number = NumberLiteral(
+        column=ColumnLocation(2),
+        value=30
+    )
+
+    assert isinstance(number, NumberLiteral)
+    assert isinstance(number.column, ColumnLocation)
+    assert isinstance(number.column.column, int)
+    assert isinstance(number.value, int)
+
+    assert number.value == 30
+    assert number.column.column == 2
