@@ -52,7 +52,7 @@ class NumberLiteral(Expression):
 @dataclass
 class BinaryExpression(Expression):
     """
-    Defines a binary expressionlike 2 + 2, ...
+    Defines a binary expression like 2 + 2, ...
 
     Attributes:
         left: An Expression for left value of the binary expression.
@@ -63,3 +63,17 @@ class BinaryExpression(Expression):
     left: Expression
     operator: TokenType
     right: Expression
+
+
+@dataclass
+class UnaryExpression(Expression):
+    """
+    Defines a unary expression like -3, ...
+
+    Attributes:
+        operator: The exression's operator like: "-"
+        operand: The expression's operand like: "3"
+    """
+
+    operator: TokenType
+    operand: Expression
