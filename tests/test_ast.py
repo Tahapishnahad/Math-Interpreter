@@ -6,6 +6,7 @@ from core.ast import (
     BinaryExpression,
     UnaryExpression,
 )
+from core.tokens import TokenType
 
 
 def test_column_location():
@@ -44,3 +45,26 @@ def test_number_literal():
 
     assert number.value == 30
     assert number.column.column == 2
+
+
+def test_binary_expression():
+    expr = BinaryExpression(
+        column=ColumnLocation(column=3),
+        left=NumberLiteral(column=ColumnLocation(column=3), value=10),
+        operator=TokenType.PLUS,
+        right=NumberLiteral(column=ColumnLocation(column=7), value=30)
+    )
+
+    assert isinstance(expr, BinaryExpression)
+    assert isinstance(expr.left, NumberLiteral)
+    assert isinstance(expr.operator, TokenType)
+    assert isinstance(expr.right, NumberLiteral)
+
+    assert expr.column == ColumnLocation(3)
+    assert expr.left.column == ColumnLocation(3)
+    assert expr.right.column == ColumnLocation(7)
+
+    assert expr.operator == TokenType.PLUS
+
+    assert expr.left.value == 10
+    assert expr.right.value == 30
