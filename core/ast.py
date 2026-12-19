@@ -5,8 +5,29 @@ class ColumnLocation:
     """
     Locates the AST's  column location for errors.
 
-    Arguments:
+    Attributes:
         column: The column of the AST
     """
 
     column: int
+
+
+class Expression:
+    """
+    Base class for expressions.
+
+    Attributes:
+        column: The column location of the expression.
+    """
+
+    column: ColumnLocation
+
+class Line:
+    """
+    The line who we need to execute.
+
+    Attributes:
+        expression: The expresison on the line.
+    """
+
+    expression: Expression
