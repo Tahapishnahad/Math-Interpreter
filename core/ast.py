@@ -12,6 +12,7 @@ class ColumnLocation:
     column: int
 
 
+@dataclass
 class Expression:
     """
     Base class for expressions.
@@ -23,6 +24,7 @@ class Expression:
     column: ColumnLocation
 
 
+@dataclass
 class Line:
     """
     The line who we need to execute.
@@ -34,7 +36,8 @@ class Line:
     expression: Expression
 
 
-class NumberLiteral:
+@dataclass
+class NumberLiteral(Expression):
     """
     A Number.
 
