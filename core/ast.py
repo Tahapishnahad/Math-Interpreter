@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from core.tokens import TokenType
 
 @dataclass
 class ColumnLocation:
@@ -46,3 +47,19 @@ class NumberLiteral(Expression):
     """
 
     number: int
+
+
+@dataclass
+class BinaryExpression(Expression):
+    """
+    Defines a binary expressionlike 2 + 2, ...
+
+    Attributes:
+        left: An Expression for left value of the binary expression.
+        operator: The operator of the binary expression.
+        right: An Expression for right value of the binary expression.
+    """
+
+    left: Expression
+    operator: TokenType
+    right: Expression
