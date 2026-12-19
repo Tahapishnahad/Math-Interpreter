@@ -68,3 +68,22 @@ def test_binary_expression():
 
     assert expr.left.value == 10
     assert expr.right.value == 30
+
+
+def test_unary_expression():
+    expr = UnaryExpression(
+        column=ColumnLocation(4),
+        operator=TokenType.MINUS,
+        operand=NumberLiteral(column=ColumnLocation(5), value=55)
+    )
+
+    assert isinstance(expr, UnaryExpression)
+    assert isinstance(expr.operator, TokenType)
+    assert isinstance(expr.operand, NumberLiteral)
+    assert isinstance(expr.operand.value, int)
+
+    assert expr.column == ColumnLocation(4)
+    assert expr.operand.column == ColumnLocation(5)
+
+    assert expr.operand.value == 55
+    assert expr.operator == TokenType.MINUS
