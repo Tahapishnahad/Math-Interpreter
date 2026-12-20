@@ -88,6 +88,41 @@ def test_parser_is_at_end():
 
     assert not p.is_at_end()
 
-    p.position = 2
+    p.position = 3
 
     assert p.is_at_end()
+
+
+def test_parser_advance():
+    tokens = [
+        Token(
+            value="2",
+            type=TokenType.INT,
+            column=1
+        ),
+
+        Token(
+            value="+",
+            type=TokenType.PLUS,
+            column=2
+        ),
+
+        Token(
+            value="3",
+            type=TokenType.INT,
+            column=3
+        )
+    ]
+
+    p = Parser(
+        tokens=tokens
+    )
+
+    assert p.position == 0
+    assert p.advance() == tokens[0]
+    assert p.position == 1
+    assert p.advance() == tokens[1]
+    assert p.position == 2
+    assert p.advance() == tokens[2]
+    assert p.position == 3
+    assert p.advance() is None

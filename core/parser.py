@@ -12,4 +12,14 @@ class Parser:
 
 
     def is_at_end(self):
-        return self.position == len(self.tokens) - 1
+        return self.position == len(self.tokens)
+
+
+    def advance(self):
+        if self.is_at_end():
+            return None
+
+        token = self.current
+
+        self.position += 1
+        return token
