@@ -50,6 +50,18 @@ class IntLiteral(Expression):
 
 
 @dataclass
+class FloatLiteral(Expression):
+    """
+    A Float.
+
+    Attributes:
+        value: The float.
+    """
+
+    value: float
+
+
+@dataclass
 class BinaryExpression(Expression):
     """
     Defines a binary expression like 2 + 2, ...

@@ -2,7 +2,8 @@ from core.ast import (
     ColumnLocation,
     Line,
     Expression,
-    NumberLiteral,
+    IntLiteral,
+    FloatLiteral,
     BinaryExpression,
     UnaryExpression,
 )
@@ -20,11 +21,11 @@ def test_column_location():
 
 def test_line():
     line = Line(
-        expression=NumberLiteral(column=ColumnLocation(3), value=20)
+        expression=IntLiteral(column=ColumnLocation(3), value=20)
     )
 
     assert isinstance(line, Line)
-    assert isinstance(line.expression, NumberLiteral)
+    assert isinstance(line.expression, IntLiteral)
     assert isinstance(line.expression.column, ColumnLocation)
     assert isinstance(line.expression.column.column, int)
 
@@ -33,12 +34,12 @@ def test_line():
 
 
 def test_number_literal():
-    number = NumberLiteral(
+    number = IntLiteral(
         column=ColumnLocation(2),
         value=30
     )
 
-    assert isinstance(number, NumberLiteral)
+    assert isinstance(number, IntLiteral)
     assert isinstance(number.column, ColumnLocation)
     assert isinstance(number.column.column, int)
     assert isinstance(number.value, int)
@@ -50,15 +51,15 @@ def test_number_literal():
 def test_binary_expression():
     expr = BinaryExpression(
         column=ColumnLocation(column=3),
-        left=NumberLiteral(column=ColumnLocation(column=3), value=10),
+        left=IntLiteral(column=ColumnLocation(column=3), value=10),
         operator=TokenType.PLUS,
-        right=NumberLiteral(column=ColumnLocation(column=7), value=30)
+        right=IntLiteral(column=ColumnLocation(column=7), value=30)
     )
 
     assert isinstance(expr, BinaryExpression)
-    assert isinstance(expr.left, NumberLiteral)
+    assert isinstance(expr.left, IntLiteral)
     assert isinstance(expr.operator, TokenType)
-    assert isinstance(expr.right, NumberLiteral)
+    assert isinstance(expr.right, IntLiteral)
 
     assert expr.column == ColumnLocation(3)
     assert expr.left.column == ColumnLocation(3)
@@ -74,12 +75,12 @@ def test_unary_expression():
     expr = UnaryExpression(
         column=ColumnLocation(4),
         operator=TokenType.MINUS,
-        operand=NumberLiteral(column=ColumnLocation(5), value=55)
+        operand=IntLiteral(column=ColumnLocation(5), value=55)
     )
 
     assert isinstance(expr, UnaryExpression)
     assert isinstance(expr.operator, TokenType)
-    assert isinstance(expr.operand, NumberLiteral)
+    assert isinstance(expr.operand, IntLiteral)
     assert isinstance(expr.operand.value, int)
 
     assert expr.column == ColumnLocation(4)
@@ -87,3 +88,17 @@ def test_unary_expression():
 
     assert expr.operand.value == 55
     assert expr.operator == TokenType.MINUS
+
+
+def test_float_literal():
+    expr = FloatLiteral(
+        column=ColumnLocation(column=2),
+        value=2.33
+    )
+
+    assert isinstance(expr, FloatLiteral)
+    assert isinstance(expr.value, float)
+    assert isinstance(expr.column.column, int)
+
+    assert expr.value == 2.33
+    assert expr.column == ColumnLocation(column=2)
