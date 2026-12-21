@@ -13,6 +13,7 @@ class TokenType(Enum):
     STAR = "STAR"
     SLASH = "SLASH"
     PERCENT = "PERCENT"
+    EOL = "EOL"
 
 
 @dataclass

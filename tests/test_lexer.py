@@ -10,7 +10,6 @@ def test_lexer_stores_values_truly():
 
     assert lexer.source == "2 + 3"                      
     assert lexer.column == 1
-    assert lexer.position == 0
 
 
 def test_peek_returns_value():
@@ -18,7 +17,6 @@ def test_peek_returns_value():
 
     assert lexer.source == "2 + 3" 
     assert lexer.column == 1
-    assert lexer.position == 0
     assert lexer.peek() == "2"
 
 
@@ -27,13 +25,12 @@ def test_is_at_end_returns_false():
 
     assert lexer.source == "2 + 3" 
     assert lexer.column == 1
-    assert lexer.position == 0
     assert not lexer.is_at_end()
 
 
-def test_is_at_end_returns_false():
+def test_is_at_end_returns_true():
     lexer = Lexer("2 + 3")
-    lexer.position = len("2 + 3")
+    lexer.column = 6
 
     assert lexer.source == "2 + 3" 
     assert lexer.is_at_end()
@@ -43,10 +40,8 @@ def test_advance():
     lexer = Lexer("2 + 3")
 
     assert lexer.column == 1
-    assert lexer.position == 0
     assert lexer.advance() == "2"
     assert lexer.column == 2
-    assert lexer.position == 1
 
 
 def test_skip_whitespace():
@@ -54,7 +49,6 @@ def test_skip_whitespace():
     lexer.skip_whitespace()
 
     assert lexer.column == 3
-    assert lexer.position == 2
     assert not lexer.is_at_end()
 
 
@@ -68,7 +62,6 @@ def test_read_int():
     lexer = Lexer("234")
 
     assert lexer.read_int() == "234"
-    assert lexer.position == 3
     assert lexer.column == 4
 
 
@@ -76,7 +69,6 @@ def test_read_number():
     lexer = Lexer("322")
 
     assert lexer.read_number() == "322"
-    assert lexer.position == 3
     assert lexer.column == 4
 
 
@@ -84,7 +76,6 @@ def test_read_number_breaks_with_invalid_type_in_an_int():
     lexer = Lexer("322i")
 
     assert lexer.read_number() == "322"
-    assert lexer.position == 3
     assert lexer.column == 4
 
 
@@ -92,7 +83,6 @@ def test_read_number_breaks_with_invalid_type_in_an_dot():
     lexer = Lexer("322.3")
 
     assert lexer.read_number() == "322.3"
-    assert lexer.position == 5
     assert lexer.column == 6
 
 
@@ -100,7 +90,6 @@ def test_read_number_breaks_with_invalid_type_in_an_dot():
     lexer = Lexer("322.3")
 
     assert lexer.read_number() == "322.3"
-    assert lexer.position == 5
     assert lexer.column == 6
 
 
@@ -108,7 +97,6 @@ def test_read_number_with_a_dot():
     lexer = Lexer("322.3")
 
     assert lexer.read_number() == "322.3"
-    assert lexer.position == 5
     assert lexer.column == 6
 
 
@@ -132,7 +120,6 @@ def test_read_number_with_dots_and_incalid_characters():
     lexer = Lexer("234.3char")
 
     assert lexer.read_number() == "234.3"
-    assert lexer.position == 5
     assert lexer.column == 6
 
 
@@ -215,6 +202,12 @@ def test_scan_with_multiple_numbers():
             value="4.3",
             type=TokenType.FLOAT,
             column=4
+        ),
+
+        Token(
+            value="",
+            type=TokenType.EOL,
+            column=5
         )
     ]
 
@@ -326,8 +319,14 @@ def test_scan_raises_with_invalid_token(source, invalid_token_value, column):
 
                 Token(
                     value="3",
-                    type= TokenType.INT,
+                    type=TokenType.INT,
                     column=5
+                ),
+
+                Token(
+                    value="",
+                    type=TokenType.EOL,
+                    column=6
                 )
             ]
         ),
@@ -351,6 +350,12 @@ def test_scan_raises_with_invalid_token(source, invalid_token_value, column):
                     value="3",
                     type= TokenType.INT,
                     column=6
+                ),
+
+                Token(
+                    value="",
+                    type=TokenType.EOL,
+                    column=7
                 )
             ]
         ),
@@ -374,6 +379,12 @@ def test_scan_raises_with_invalid_token(source, invalid_token_value, column):
                     value="3",
                     type= TokenType.INT,
                     column=8
+                ),
+
+                Token(
+                    value="",
+                    type=TokenType.EOL,
+                    column=9
                 )
             ]
         ),
@@ -397,6 +408,12 @@ def test_scan_raises_with_invalid_token(source, invalid_token_value, column):
                     value="3",
                     type= TokenType.INT,
                     column=6
+                ),
+
+                Token(
+                    value="",
+                    type=TokenType.EOL,
+                    column=9
                 )
             ]
         ),
@@ -420,6 +437,12 @@ def test_scan_raises_with_invalid_token(source, invalid_token_value, column):
                     value="3",
                     type= TokenType.INT,
                     column=7
+                ),
+
+                Token(
+                    value="",
+                    type=TokenType.EOL,
+                    column=8
                 )
             ]
         ),
@@ -456,6 +479,12 @@ def test_scan_raises_with_invalid_token(source, invalid_token_value, column):
                     type= TokenType.INT,
                     column=12
                 ),
+
+                Token(
+                    value="",
+                    type=TokenType.EOL,
+                    column=14
+                )
             ]
         ),
 
@@ -502,7 +531,13 @@ def test_scan_raises_with_invalid_token(source, invalid_token_value, column):
                     value="%",
                     type=TokenType.PERCENT,
                     column=17
-                )
+                ),
+
+                Token(
+                    value='',
+                    type=TokenType.EOL,
+                    column=18,
+                ),
             ]
         ),
 

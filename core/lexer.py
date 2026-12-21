@@ -24,7 +24,6 @@ class Lexer:
 
         self.source = source
         self.tokens: list[Token] = []
-        self.position = 0
         self.column = 1
 
     def scan(self):
@@ -49,6 +48,14 @@ class Lexer:
                     token_value=self.peek(),
                     column=self.column
                 )
+
+        self.tokens.append(
+            Token(
+                value="",
+                type=TokenType.EOL,
+                column=self.column
+            )
+        )
 
         return self.tokens
 
@@ -166,7 +173,6 @@ class Lexer:
             return None
 
         token = self.peek()
-        self.position += 1
         self.column += 1
 
         return token
@@ -176,14 +182,14 @@ class Lexer:
         Returns current character.                                                                                                                                                                                  
         """
 
-        return self.source[self.position] if not self.is_at_end() else None
+        return self.source[self.column - 1] if not self.is_at_end() else None
 
     def is_at_end(self):
         """
-        Returns True when 'position' is at the end of source.
+        Returns True when 'column' is at the end of source.
         """
-        
-        return self.position == len(self.source)
+    
+        return self.column == len(self.source) + 1
 
     def skip_whitespace(self):
         """
