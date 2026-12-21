@@ -1,5 +1,10 @@
 from core.parser import Parser
 from core.tokens import Token, TokenType
+from core.ast import (
+    IntLiteral,
+    FloatLiteral,
+    ColumnLocation
+)
 
 
 def test_parser_init():
@@ -126,3 +131,51 @@ def test_parser_advance():
     assert p.advance() == tokens[2]
     assert p.position == 3
     assert p.advance() is None
+
+
+def test_int_parsing():
+    tokens = [
+        Token(
+            value="3",
+            type=TokenType.INT,
+            column=3
+        )
+    ]
+
+    parser = Parser(
+        tokens=tokens
+    )
+
+    ast = parser.parse_literal()
+
+    assert isinstance(ast, IntLiteral)
+    assert isinstance(ast.value, int)
+    assert isinstance(ast.column, ColumnLocation)
+    assert isinstance(ast.column.column, int)
+
+    assert ast.value == 3
+    assert ast.column == ColumnLocation(3)
+
+
+def test_float_parsing():
+    tokens = [
+        Token(
+            value="3.14",
+            type=TokenType.FLOAT,
+            column=5
+        )
+    ]
+
+    parser = Parser(
+        tokens=tokens
+    )
+
+    ast = parser.parse_literal()
+    
+    assert isinstance(ast, FloatLiteral)
+    assert isinstance(ast.value, float)
+    assert isinstance(ast.column, ColumnLocation)
+    assert isinstance(ast.column.column, int)
+
+    assert ast.value == 3.14
+    assert ast.column == ColumnLocation(5)
