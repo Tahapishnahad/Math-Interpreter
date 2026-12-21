@@ -38,12 +38,12 @@ class Line:
 
 
 @dataclass
-class NumberLiteral(Expression):
+class IntLiteral(Expression):
     """
-    A Number.
+    A Integer.
 
     Attributes:
-        number: The number
+        value: The integer.
     """
 
     value: int
