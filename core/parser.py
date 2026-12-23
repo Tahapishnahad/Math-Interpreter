@@ -5,18 +5,36 @@ from core.ast import (
     ColumnLocation
 )
 
+LITERALS = {
+    TokenType.INT,
+    TokenType.FLOAT
+}
+
 class Parser:
     def __init__(self, tokens: list[Token]):
         self.tokens = tokens
-        self.position = 0 
+        self.position = 0
+
+    def parse_expr(self):
+        expr = []
+
+        while not self.is_at_end():
+            if self.current.type in LITERALS:
+                expr.append(self.parse_literal())
+
+        return expr
 
     def parse_literal(self):
         match self.current.type:
             case TokenType.INT:
-                return self.parse_int()
+                token = self.parse_int()
+                self.advance()
+                return token
 
             case TokenType.FLOAT:
-                return self.parse_float()
+                token = self.parse_float()
+                self.advance()
+                return token
 
     def parse_int(self):
         return IntLiteral(

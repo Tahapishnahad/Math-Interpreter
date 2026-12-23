@@ -179,3 +179,77 @@ def test_float_parsing():
 
     assert ast.value == 3.14
     assert ast.column == ColumnLocation(5)
+
+
+def test_parse_expr_parsing_int_literal():
+    tokens = [
+        Token(
+            value="3",
+            type=TokenType.INT,
+            column=3
+        )
+    ]
+
+    parser = Parser(
+        tokens=tokens
+    )
+
+    result = parser.parse_expr()
+
+    assert len(result) == 1
+    assert result[0] == IntLiteral(
+        column=ColumnLocation(3),
+        value=3
+    )
+
+
+def test_parse_expr_parsing_float_literal():
+    tokens = [
+        Token(
+            value="3.14",
+            type=TokenType.FLOAT,
+            column=7
+        )
+    ]
+
+    parser = Parser(
+        tokens=tokens
+    )
+
+    assert parser.parse_expr()[0] == FloatLiteral(
+        column=ColumnLocation(7),
+        value=3.14
+    )
+
+
+def test_parse_expr_parsing_multiple_literals():
+    tokens = [
+        Token(
+            value="3.14",
+            type=TokenType.FLOAT,
+            column=7
+        ),
+
+        Token(
+            value="2",
+            type=TokenType.INT,
+            column=2
+        )
+    ]
+
+    parser = Parser(
+        tokens=tokens
+    )
+
+
+    assert parser.parse_expr() == [
+        FloatLiteral(
+            column=ColumnLocation(7),
+            value=3.14
+        ),
+
+        IntLiteral(
+            column=ColumnLocation(2),
+            value=2
+        )
+    ]
