@@ -2,12 +2,17 @@ from core.tokens import Token, TokenType
 from core.ast import (
     IntLiteral,
     FloatLiteral,
-    ColumnLocation
+    ColumnLocation,
+    UnaryExpression
 )
 
 LITERALS = {
     TokenType.INT,
     TokenType.FLOAT
+}
+
+UNARY_OPERATORS = {
+    TokenType.MINUS
 }
 
 class Parser:
@@ -21,6 +26,9 @@ class Parser:
         while not self.is_at_end():
             if self.current.type in LITERALS:
                 expr.append(self.parse_literal())
+
+            elif self.current.type in UNARY_OPERATORS:
+                expr.append(self.parse_unary())
 
         return expr
 
@@ -46,6 +54,17 @@ class Parser:
         return FloatLiteral(
             column=ColumnLocation(self.current.column),
             value=float(self.current.value)
+        )
+
+    def parse_unary(self):
+        column = ColumnLocation(self.current.column)
+        operator = self.advance()
+        operand = self.parse_expr()[0]
+
+        return UnaryExpression(
+            column=column,
+            operand=operand,
+            operator=operator.type
         )
 
     @property

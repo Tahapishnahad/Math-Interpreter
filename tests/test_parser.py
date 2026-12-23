@@ -3,7 +3,8 @@ from core.tokens import Token, TokenType
 from core.ast import (
     IntLiteral,
     FloatLiteral,
-    ColumnLocation
+    ColumnLocation,
+    UnaryExpression
 )
 
 
@@ -253,3 +254,71 @@ def test_parse_expr_parsing_multiple_literals():
             value=2
         )
     ]
+
+
+def test_parse_unary():
+    tokens = [
+        Token(
+            value="-",
+            type=TokenType.MINUS,
+            column=4
+        ),
+
+        Token(
+            value="12",
+            type=TokenType.INT,
+            column=5
+        )
+    ]
+
+    parser = Parser(
+        tokens=tokens
+    )
+
+    assert parser.parse_expr()[0] == UnaryExpression(
+        column=ColumnLocation(4),
+        operator=TokenType.MINUS,
+        operand=IntLiteral(
+            column=ColumnLocation(5),
+            value=12
+        )
+    )
+
+
+def test_parse_nested_unary():
+    tokens = [
+        Token(
+            value="-",
+            type=TokenType.MINUS,
+            column=4
+        ),
+
+        Token(
+            value="-",
+            type=TokenType.MINUS,
+            column=5
+        ),
+
+        Token(
+            value="12",
+            type=TokenType.INT,
+            column=6
+        )
+    ]
+
+    parser = Parser(
+        tokens=tokens
+    )
+
+    assert parser.parse_expr()[0] == UnaryExpression(
+        column=ColumnLocation(4),
+        operator=TokenType.MINUS,
+        operand=UnaryExpression(
+            column=ColumnLocation(5),
+            operator=TokenType.MINUS,
+            operand=IntLiteral(
+                column=ColumnLocation(6),
+                value=12
+            )
+        )
+    )
