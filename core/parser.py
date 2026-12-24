@@ -1,9 +1,11 @@
 from core.tokens import Token, TokenType
 from core.ast import (
+    Line,
     IntLiteral,
     FloatLiteral,
     ColumnLocation,
-    UnaryExpression
+    UnaryExpression,
+    BinaryExpression
 )
 
 LITERALS = {
@@ -15,18 +17,48 @@ UNARY_OPERATORS = {
     TokenType.MINUS
 }
 
+PRECEDENCE = {
+    TokenType.PLUS: 1,
+    TokenType.MINUS: 1,
+    TokenType.STAR: 2,
+    TokenType.SLASH: 2,
+    TokenType.PERCENT: 2
+}
+
+
 class Parser:
     def __init__(self, tokens: list[Token]):
         self.tokens = tokens
         self.position = 0
 
     def parse_expr(self):
-        while not self.is_at_end():
-            if self.current.type in LITERALS:
-                return self.parse_literal()
+        return self.parse_binary_expression(min_precedence=1)
 
-            elif self.current.type in UNARY_OPERATORS:
-                return self.parse_unary()
+    def parse_binary_expression(self, min_precedence: int):
+        left = self.parse_unary()
+
+        while True:
+            current_token = self.current
+
+            if current_token.type not in PRECEDENCE:
+                break
+
+            precedence = PRECEDENCE[current_token.type]
+
+            if precedence < min_precedence:
+                break
+
+            operator_token = self.advance()
+            right = self.parse_binary_expression(precedence + 1)
+
+            left = BinaryExpression(
+                left=left,
+                operator=operator_token.type,
+                right=right,
+                location=left.location,
+            )
+
+        return left
 
     def parse_literal(self):
         match self.current.type:
@@ -53,15 +85,18 @@ class Parser:
         )
 
     def parse_unary(self):
-        column = ColumnLocation(self.current.column)
-        operator = self.advance()
-        operand = self.parse_expr()
+        current_token = self.current
+        column = ColumnLocation(current_token.column)
 
-        return UnaryExpression(
-            column=column,
-            operand=operand,
-            operator=operator.type
-        )
+        if current_token.type in UNARY_OPERATORS:
+            self.advance()
+            operand = self.parse_unary()
+
+            return UnaryExpression(
+                operand=operand, operator=current_token.type, column=column
+            )
+
+        return self.parse_literal()
 
     @property
     def current(self):
