@@ -31,13 +31,18 @@ class Parser:
         self.tokens = tokens
         self.position = 0
 
+    def parse(self):
+        return Line(
+            expression=self.parse_expr()
+        )
+
     def parse_expr(self):
         return self.parse_binary_expression(min_precedence=1)
 
     def parse_binary_expression(self, min_precedence: int):
         left = self.parse_unary()
 
-        while True:
+        while not self.is_at_end():
             current_token = self.current
 
             if current_token.type not in PRECEDENCE:
