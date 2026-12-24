@@ -5,7 +5,8 @@ from core.ast import (
     FloatLiteral,
     ColumnLocation,
     UnaryExpression,
-    BinaryExpression
+    BinaryExpression,
+    Line
 )
 
 
@@ -348,6 +349,44 @@ def test_parse_binary_expression():
     )
 
     assert parser.parse_expr() == BinaryExpression(
+        column=ColumnLocation(1),
+        left=IntLiteral(column=ColumnLocation(1), value=2),
+        operator=TokenType.PLUS,
+        right=IntLiteral(column=ColumnLocation(5), value=3)
+    )
+
+
+def test_parse():
+    tokens = [
+        Token(
+            value="2",
+            type=TokenType.INT,
+            column=1
+        ),
+
+        Token(
+            value="+",
+            type=TokenType.PLUS,
+            column=3
+        ),
+
+        Token(
+            value="3",
+            type=TokenType.INT,
+            column=5
+        )
+    ]
+
+    parser = Parser(
+        tokens=tokens
+    )
+
+    result = parser.parse()
+
+    assert isinstance(result, Line)
+    assert isinstance(result.expression, BinaryExpression)
+
+    assert result.expression == BinaryExpression(
         column=ColumnLocation(1),
         left=IntLiteral(column=ColumnLocation(1), value=2),
         operator=TokenType.PLUS,
