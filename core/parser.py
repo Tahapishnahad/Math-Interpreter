@@ -60,7 +60,7 @@ class Parser:
                 left=left,
                 operator=operator_token.type,
                 right=right,
-                location=left.location,
+                column=left.column
             )
 
         return left
