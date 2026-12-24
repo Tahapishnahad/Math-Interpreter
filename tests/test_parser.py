@@ -4,7 +4,8 @@ from core.ast import (
     IntLiteral,
     FloatLiteral,
     ColumnLocation,
-    UnaryExpression
+    UnaryExpression,
+    BinaryExpression
 )
 
 
@@ -318,4 +319,37 @@ def test_parse_nested_unary():
                 value=12
             )
         )
+    )
+
+
+def test_parse_binary_expression():
+    tokens = [
+        Token(
+            value="2",
+            type=TokenType.INT,
+            column=1
+        ),
+
+        Token(
+            value="+",
+            type=TokenType.PLUS,
+            column=3
+        ),
+
+        Token(
+            value="3",
+            type=TokenType.INT,
+            column=5
+        )
+    ]
+
+    parser = Parser(
+        tokens=tokens
+    )
+
+    assert parser.parse_expr() == BinaryExpression(
+        column=ColumnLocation(1),
+        left=IntLiteral(column=ColumnLocation(1), value=2),
+        operator=TokenType.PLUS,
+        right=IntLiteral(column=ColumnLocation(5), value=3)
     )
