@@ -197,8 +197,7 @@ def test_parse_expr_parsing_int_literal():
 
     result = parser.parse_expr()
 
-    assert len(result) == 1
-    assert result[0] == IntLiteral(
+    assert result == IntLiteral(
         column=ColumnLocation(3),
         value=3
     )
@@ -217,7 +216,7 @@ def test_parse_expr_parsing_float_literal():
         tokens=tokens
     )
 
-    assert parser.parse_expr()[0] == FloatLiteral(
+    assert parser.parse_expr() == FloatLiteral(
         column=ColumnLocation(7),
         value=3.14
     )
@@ -243,17 +242,15 @@ def test_parse_expr_parsing_multiple_literals():
     )
 
 
-    assert parser.parse_expr() == [
-        FloatLiteral(
-            column=ColumnLocation(7),
-            value=3.14
-        ),
+    assert parser.parse_expr() == FloatLiteral(
+        column=ColumnLocation(7),
+        value=3.14
+    )
 
-        IntLiteral(
-            column=ColumnLocation(2),
-            value=2
-        )
-    ]
+    assert parser.parse_expr() == IntLiteral(
+        column=ColumnLocation(2),
+        value=2
+    )
 
 
 def test_parse_unary():
@@ -275,7 +272,7 @@ def test_parse_unary():
         tokens=tokens
     )
 
-    assert parser.parse_expr()[0] == UnaryExpression(
+    assert parser.parse_expr() == UnaryExpression(
         column=ColumnLocation(4),
         operator=TokenType.MINUS,
         operand=IntLiteral(
@@ -310,7 +307,7 @@ def test_parse_nested_unary():
         tokens=tokens
     )
 
-    assert parser.parse_expr()[0] == UnaryExpression(
+    assert parser.parse_expr() == UnaryExpression(
         column=ColumnLocation(4),
         operator=TokenType.MINUS,
         operand=UnaryExpression(

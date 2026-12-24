@@ -21,16 +21,12 @@ class Parser:
         self.position = 0
 
     def parse_expr(self):
-        expr = []
-
         while not self.is_at_end():
             if self.current.type in LITERALS:
-                expr.append(self.parse_literal())
+                return self.parse_literal()
 
             elif self.current.type in UNARY_OPERATORS:
-                expr.append(self.parse_unary())
-
-        return expr
+                return self.parse_unary()
 
     def parse_literal(self):
         match self.current.type:
@@ -59,7 +55,7 @@ class Parser:
     def parse_unary(self):
         column = ColumnLocation(self.current.column)
         operator = self.advance()
-        operand = self.parse_expr()[0]
+        operand = self.parse_expr()
 
         return UnaryExpression(
             column=column,
