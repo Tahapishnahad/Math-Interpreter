@@ -356,6 +356,56 @@ def test_parse_binary_expression():
     )
 
 
+def test_nested_binary_expression():
+    tokens = [
+        Token(
+            value="2",
+            type=TokenType.INT,
+            column=1
+        ),
+
+        Token(
+            value="+",
+            type=TokenType.PLUS,
+            column=3
+        ),
+
+        Token(
+            value="3",
+            type=TokenType.INT,
+            column=5
+        ),
+
+        Token(
+            value="*",
+            type=TokenType.STAR,
+            column=7
+        ),
+
+        Token(
+            value="4",
+            type=TokenType.INT,
+            column=9
+        )
+    ]
+
+    parser = Parser(
+        tokens=tokens
+    )
+
+    assert parser.parse_expr() == BinaryExpression(
+        column=ColumnLocation(1),
+        left=IntLiteral(column=ColumnLocation(1), value=2),
+        operator=TokenType.PLUS,
+        right=BinaryExpression(
+            column=ColumnLocation(5),
+            left=IntLiteral(column=ColumnLocation(5), value=3),
+            operator=TokenType.STAR,
+            right=IntLiteral(column=ColumnLocation(9), value=4)
+        )
+    )
+
+
 def test_parse():
     tokens = [
         Token(
