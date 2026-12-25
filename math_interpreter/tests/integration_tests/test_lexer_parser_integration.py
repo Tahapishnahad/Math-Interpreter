@@ -1,10 +1,12 @@
 from math_interpreter.core.lexer import Lexer
 from math_interpreter.core.parser import Parser
+from math_interpreter.core.tokens import TokenType
 from math_interpreter.core.ast import (
     Line,
     IntLiteral,
     FloatLiteral,
-    ColumnLocation
+    ColumnLocation,
+    UnaryExpression
 )
 
 
@@ -35,3 +37,19 @@ def test_parsing_float():
     assert isinstance(expression.value, float)
     assert expression.column == ColumnLocation(1)
     assert expression.value == 2.14
+
+
+def test_parsing_unary_with_int_operand():
+    source = "-34"
+    expression = make_ast(source).expression
+
+    assert isinstance(expression, UnaryExpression)
+    assert isinstance(expression.operand, IntLiteral)
+    assert isinstance(expression.operand.value, int)
+    assert isinstance(expression.operator, TokenType)
+
+    assert expression.column == ColumnLocation(1)
+    assert expression.operand.column == ColumnLocation(2)
+
+    assert expression.operator == TokenType.MINUS
+    assert expression.operand.value == 34
