@@ -1,7 +1,9 @@
 from math_interpreter.core.lexer import Lexer
 from math_interpreter.core.parser import Parser
 from math_interpreter.core.ast import (
-    Line
+    Line,
+    IntLiteral,
+    ColumnLocation
 )
 
 
@@ -12,3 +14,13 @@ def make_ast(source: str) -> Line:
 
     return parser.parse()
 
+
+# Integration Tests
+def test_parsing_int():
+    source = "25"
+    expression = make_ast(source).expression
+
+    assert isinstance(expression, IntLiteral)
+    assert isinstance(expression.value, int)
+    assert expression.column == ColumnLocation(1)
+    assert expression.value == 25
