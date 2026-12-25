@@ -53,3 +53,19 @@ def test_parsing_unary_with_int_operand():
 
     assert expression.operator == TokenType.MINUS
     assert expression.operand.value == 34
+
+
+def test_parsing_unary_with_float_operand():
+    source = "-3.2"
+    expression = make_ast(source).expression
+
+    assert isinstance(expression, UnaryExpression)
+    assert isinstance(expression.operand, FloatLiteral)
+    assert isinstance(expression.operand.value, float)
+    assert isinstance(expression.operator, TokenType)
+
+    assert expression.column == ColumnLocation(1)
+    assert expression.operand.column == ColumnLocation(2)
+
+    assert expression.operator == TokenType.MINUS
+    assert expression.operand.value == 3.2
