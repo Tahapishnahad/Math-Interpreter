@@ -108,3 +108,23 @@ def test_parsing_binary_with_int_values():
     assert expression.left.value == 2
     assert expression.operator == TokenType.PLUS
     assert expression.right.value == 3
+
+
+def test_parsing_binary_with_float_values():
+    source = "2.2 + 3.1"
+    expression = make_ast(source).expression
+
+    assert isinstance(expression, BinaryExpression)
+    assert isinstance(expression.left, FloatLiteral)
+    assert isinstance(expression.left.value, float)
+    assert isinstance(expression.right, FloatLiteral)
+    assert isinstance(expression.right.value, float)
+    assert isinstance(expression.operator, TokenType)
+
+    assert expression.column == ColumnLocation(1)
+    assert expression.left.column == ColumnLocation(1)
+    assert expression.right.column == ColumnLocation(7)
+
+    assert expression.operator == TokenType.PLUS
+    assert expression.left.value == 2.2
+    assert expression.right.value == 3.1
