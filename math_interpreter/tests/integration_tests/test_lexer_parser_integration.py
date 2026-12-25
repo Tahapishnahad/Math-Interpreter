@@ -1,6 +1,6 @@
-from math_interpreter.core.lexer import Lexer
-from math_interpreter.core.parser import Parser
-from math_interpreter.core.ast import (
+from ...core.lexer import Lexer
+from ...core.parser import Parser
+from ...core.ast import (
     Line
 )
 
@@ -12,8 +12,3 @@ def make_ast(source: str) -> Line:
 
     return parser.parse()
 
-print(
-    make_ast(
-        "2 + 2"
-    )
-)
