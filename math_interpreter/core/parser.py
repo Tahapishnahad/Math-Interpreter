@@ -1,5 +1,5 @@
-from core.tokens import Token, TokenType
-from core.ast import (
+from math_interpreter.core.tokens import Token, TokenType
+from math_interpreter.core.ast import (
     Line,
     IntLiteral,
     FloatLiteral,

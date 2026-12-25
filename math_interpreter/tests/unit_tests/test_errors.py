@@ -1,4 +1,4 @@
-from core.errors import (
+from math_interpreter.core.errors import (
     MainMathError,
     LexicalMathError
 )

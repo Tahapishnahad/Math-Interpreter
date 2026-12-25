@@ -1,4 +1,4 @@
-from core.ast import (
+from math_interpreter.core.ast import (
     ColumnLocation,
     Line,
     Expression,
@@ -7,7 +7,7 @@ from core.ast import (
     BinaryExpression,
     UnaryExpression,
 )
-from core.tokens import TokenType
+from math_interpreter.core.tokens import TokenType
 
 
 def test_column_location():

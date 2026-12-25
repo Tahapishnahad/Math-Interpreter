@@ -1,8 +1,8 @@
 import pytest
 
-from core.lexer import Lexer
-from core.tokens import TokenType, Token
-from core.errors import LexicalMathError
+from math_interpreter.core.lexer import Lexer
+from math_interpreter.core.tokens import TokenType, Token
+from math_interpreter.core.errors import LexicalMathError
 
 
 def test_lexer_stores_values_truly():

@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from core.tokens import TokenType
+from math_interpreter.core.tokens import TokenType
 
 @dataclass
 class ColumnLocation:

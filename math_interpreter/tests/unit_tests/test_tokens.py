@@ -1,4 +1,4 @@
-from core.tokens import Token, TokenType
+from math_interpreter.core.tokens import Token, TokenType
 
 
 def test_token_stores_data_truely():

@@ -1,6 +1,6 @@
-from core.parser import Parser
-from core.tokens import Token, TokenType
-from core.ast import (
+from math_interpreter.core.parser import Parser
+from math_interpreter.core.tokens import Token, TokenType
+from math_interpreter.core.ast import (
     IntLiteral,
     FloatLiteral,
     ColumnLocation,

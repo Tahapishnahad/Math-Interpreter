@@ -1,5 +1,5 @@
-from core.tokens import Token, TokenType
-from core.errors import LexicalMathError
+from math_interpreter.core.tokens import Token, TokenType
+from math_interpreter.core.errors import LexicalMathError
 
 OPERATORS = {
     "+",
