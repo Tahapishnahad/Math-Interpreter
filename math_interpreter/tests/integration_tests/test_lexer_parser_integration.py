@@ -6,7 +6,8 @@ from math_interpreter.core.ast import (
     IntLiteral,
     FloatLiteral,
     ColumnLocation,
-    UnaryExpression
+    UnaryExpression,
+    BinaryExpression
 )
 
 
@@ -87,3 +88,21 @@ def test_parsing_nested_unary():
     assert expression.operator == TokenType.MINUS
     assert expression.operand.operator == TokenType.MINUS
     assert expression.operand.operand.value == 5
+
+
+def test_parsing_binary():
+    source = "2 + 3"
+    expression = make_ast(source).expression
+
+    assert isinstance(expression, BinaryExpression)
+    assert isinstance(expression.left, IntLiteral)
+    assert isinstance(expression.right, IntLiteral)
+    assert isinstance(expression.operator, TokenType)
+
+    assert expression.column == ColumnLocation(1)
+    assert expression.left.column == ColumnLocation(1)
+    assert expression.right.column == ColumnLocation(5)
+
+    assert expression.left.value == 2
+    assert expression.operator == TokenType.PLUS
+    assert expression.right.value == 3
