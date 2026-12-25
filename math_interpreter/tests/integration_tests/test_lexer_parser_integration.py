@@ -90,13 +90,15 @@ def test_parsing_nested_unary():
     assert expression.operand.operand.value == 5
 
 
-def test_parsing_binary():
+def test_parsing_binary_with_int_values():
     source = "2 + 3"
     expression = make_ast(source).expression
 
     assert isinstance(expression, BinaryExpression)
     assert isinstance(expression.left, IntLiteral)
+    assert isinstance(expression.left.value, int)
     assert isinstance(expression.right, IntLiteral)
+    assert isinstance(expression.right.value, int)
     assert isinstance(expression.operator, TokenType)
 
     assert expression.column == ColumnLocation(1)
