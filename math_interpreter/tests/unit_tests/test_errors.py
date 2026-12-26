@@ -65,12 +65,11 @@ def test_syntax_math_error():
 
 def test_syntax_math_error_more_than_one_expression():
     error = SyntaxMathError.more_than_one_expression(
-        column=10,
-        got=3
+        column=10
     )
 
     assert isinstance(error, SyntaxMathError)
     assert isinstance(error.message, str)
     assert isinstance(error.column, int)
-    assert str(error) == "SyntaxMathError at column 10: can not define more than one expression, got 3 expressions."
+    assert str(error) == "SyntaxMathError at column 10: can not define more than one expression, got more."
     
