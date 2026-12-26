@@ -28,3 +28,12 @@ class LexicalMathError(MainMathError):
             message="can not use two '.' in a float token.",
             column=column
         )
+
+
+class SyntaxMathError(MainMathError):
+    def __init__(self, message, column):
+        super().__init__(message, column)
+
+    @classmethod
+    def more_than_one_expression(cls, column, got):
+        return cls(f"can not define more than one expression, got {got} expressions.")
