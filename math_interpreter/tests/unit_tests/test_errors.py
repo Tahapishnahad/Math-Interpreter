@@ -61,3 +61,16 @@ def test_syntax_math_error():
 
     assert error.message == "ERROR_MSG"
     assert error.column == 5
+
+
+def test_syntax_math_error_more_than_one_expression():
+    error = SyntaxMathError.more_than_one_expression(
+        column=10,
+        got=3
+    )
+
+    assert isinstance(error, SyntaxMathError)
+    assert isinstance(error.message, str)
+    assert isinstance(error.column, int)
+    assert str(error) == "SyntaxMathError at column 10: can not define more than one expression, got 3 expressions."
+    

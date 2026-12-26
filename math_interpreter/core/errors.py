@@ -36,4 +36,4 @@ class SyntaxMathError(MainMathError):
 
     @classmethod
     def more_than_one_expression(cls, column, got):
-        return cls(f"can not define more than one expression, got {got} expressions.")
+        return cls(f"can not define more than one expression, got {got} expressions.", column)
