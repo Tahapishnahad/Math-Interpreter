@@ -28,7 +28,7 @@ class Lexer:
 
     def scan(self):
         """Scans all tokens in the line and returns them."""
-        
+
         while not self.is_at_end():
             self.skip_whitespace()
 
@@ -62,6 +62,8 @@ class Lexer:
         return self.tokens
 
     def scan_operator(self):
+        """Scans operators and uses them."""
+        
         match self.peek():
             case "+":
                 return self.use_token(
