@@ -220,7 +220,8 @@ class Lexer:
         return self.peek() in OPERATORS
 
     def add_token(self, token: Token):
-        """"""
+        """Addes a token to the 'self.tokens'."""
+
         self.tokens.append(
             token
         )
