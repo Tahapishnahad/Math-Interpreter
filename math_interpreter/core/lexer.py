@@ -1,13 +1,7 @@
 from math_interpreter.core.tokens import Token, TokenType
 from math_interpreter.core.errors import LexicalMathError
 
-OPERATORS = {
-    "+",
-    "-",
-    "*",
-    "/",
-    "%"
-}
+OPERATORS = {"+", "-", "*", "/", "%"}
 
 
 class Lexer:
@@ -36,28 +30,17 @@ class Lexer:
                 break
 
             if self.is_digit():
-                self.add_token(
-                    self.scan_number()
-                )
+                self.add_token(self.scan_number())
 
             elif self.is_operator():
-                self.add_token(
-                    self.scan_operator()
-                )
+                self.add_token(self.scan_operator())
 
             else:
                 raise LexicalMathError.invalid_token(
-                    token_value=self.peek(),
-                    column=self.column
+                    token_value=self.peek(), column=self.column
                 )
 
-        self.tokens.append(
-            Token(
-                value="",
-                type=TokenType.EOL,
-                column=self.column
-            )
-        )
+        self.tokens.append(Token(value="", type=TokenType.EOL, column=self.column))
 
         return self.tokens
 
@@ -67,49 +50,28 @@ class Lexer:
         match self.peek():
             case "+":
                 return self.use_token(
-                    Token(
-                        value="+",
-                        type=TokenType.PLUS,
-                        column=self.column
-                    )
+                    Token(value="+", type=TokenType.PLUS, column=self.column)
                 )
 
             case "-":
                 return self.use_token(
-                    Token(
-                        value="-",
-                        type=TokenType.MINUS,
-                        column=self.column
-                    )
+                    Token(value="-", type=TokenType.MINUS, column=self.column)
                 )
 
             case "*":
                 return self.use_token(
-                    Token(
-                        value="*",
-                        type=TokenType.STAR,
-                        column=self.column
-                    )
+                    Token(value="*", type=TokenType.STAR, column=self.column)
                 )
 
             case "/":
                 return self.use_token(
-                    Token(
-                        value="/",
-                        type=TokenType.SLASH,
-                        column=self.column
-                    )
+                    Token(value="/", type=TokenType.SLASH, column=self.column)
                 )
 
             case "%":
                 return self.use_token(
-                    Token(
-                        value="%",
-                        type=TokenType.PERCENT,
-                        column=self.column
-                    )
+                    Token(value="%", type=TokenType.PERCENT, column=self.column)
                 )
-
 
     def scan_number(self):
         """Scans a number(int or float) and returns its token."""
@@ -118,18 +80,9 @@ class Lexer:
         number = self.read_number()
 
         if "." in number:
-            return Token(
-                value=number,
-                type=TokenType.FLOAT,
-                column=column
-            )
+            return Token(value=number, type=TokenType.FLOAT, column=column)
 
-        return Token(
-            value=number,
-            type=TokenType.INT,
-            column=column
-        )
-
+        return Token(value=number, type=TokenType.INT, column=column)
 
     def read_number(self):
         """
@@ -185,7 +138,7 @@ class Lexer:
 
     def peek(self):
         """
-        Returns current character.                                                                                                                                                                                  
+        Returns current character.
         """
 
         return self.source[self.column - 1] if not self.is_at_end() else None
@@ -194,7 +147,7 @@ class Lexer:
         """
         Returns True when 'column' is at the end of source.
         """
-    
+
         return self.column == len(self.source) + 1
 
     def skip_whitespace(self):
@@ -222,9 +175,7 @@ class Lexer:
     def add_token(self, token: Token):
         """Addes a token to the 'self.tokens'."""
 
-        self.tokens.append(
-            token
-        )
+        self.tokens.append(token)
 
     # Maybe deleted use_token
     def use_token(self, token: Token):
