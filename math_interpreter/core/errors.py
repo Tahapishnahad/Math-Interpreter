@@ -2,7 +2,7 @@ class MainMathError(Exception):
     """
     Main class for raising errors.
 
-    Class Parent:
+    Parent Class:
         Exception
     """
 
@@ -21,7 +21,7 @@ class LexicalMathError(MainMathError):
     For Instance:
         '@' -> raises invalid token
 
-    Class Parent:
+    Parent Class:
         MainMathError
     """
 
@@ -47,6 +47,15 @@ class LexicalMathError(MainMathError):
 
 
 class SyntaxMathError(MainMathError):
+    """
+    Class for raising errors who will be raised in the parser.
+    For Instance:
+        '2 2' -> raises more than one expression.
+
+    Parent Class:
+        MainMathError
+    """
+
     def __init__(self, message, column):
         super().__init__(message, column)
 
