@@ -27,6 +27,8 @@ class Lexer:
         self.column = 1
 
     def scan(self):
+        """Scans all tokens in the line and returns them."""
+        
         while not self.is_at_end():
             self.skip_whitespace()
 
