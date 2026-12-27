@@ -62,7 +62,7 @@ class Lexer:
         return self.tokens
 
     def scan_operator(self):
-        """Scans operators and uses them."""
+        """Scans operators and returns them."""
 
         match self.peek():
             case "+":
@@ -220,6 +220,7 @@ class Lexer:
         return self.peek() in OPERATORS
 
     def add_token(self, token: Token):
+        """"""
         self.tokens.append(
             token
         )
