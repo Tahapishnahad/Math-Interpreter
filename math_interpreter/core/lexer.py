@@ -63,7 +63,7 @@ class Lexer:
 
     def scan_operator(self):
         """Scans operators and uses them."""
-        
+
         match self.peek():
             case "+":
                 return self.use_token(
@@ -112,6 +112,8 @@ class Lexer:
 
 
     def scan_number(self):
+        """Scans a number(int or float) and returns its token."""
+
         column = self.column
         number = self.read_number()
 
