@@ -226,7 +226,10 @@ class Lexer:
             token
         )
 
+    # Maybe deleted use_token
     def use_token(self, token: Token):
+        """Uses a token by skipping and returning it."""
+
         self.advance()
 
         return token
