@@ -5,6 +5,7 @@ class MainMathError(Exception):
     Class Parent:
         Exception
     """
+
     def __init__(self, message, column):
         self.message = message
         self.column = column
@@ -15,6 +16,15 @@ class MainMathError(Exception):
 
 
 class LexicalMathError(MainMathError):
+    """
+    Class for raising errors who will be raised in the lexer.
+    For Instance:
+        '@' -> raises invalid token
+
+    Class Parent:
+        MainMathError
+    """
+
     def __init__(self, message, column):
         super().__init__(message, column)
 
