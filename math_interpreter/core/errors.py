@@ -1,4 +1,10 @@
 class MainMathError(Exception):
+    """
+    Main class for raising errors.
+
+    Class Parent:
+        Exception
+    """
     def __init__(self, message, column):
         self.message = message
         self.column = column
