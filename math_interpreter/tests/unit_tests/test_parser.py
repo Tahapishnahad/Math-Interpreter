@@ -1,4 +1,7 @@
+import pytest
+
 from math_interpreter.core.parser import Parser
+from math_interpreter.core.errors import SyntaxMathError
 from math_interpreter.core.tokens import Token, TokenType
 from math_interpreter.core.ast import (
     IntLiteral,
@@ -442,3 +445,41 @@ def test_parse():
         operator=TokenType.PLUS,
         right=IntLiteral(column=ColumnLocation(5), value=3)
     )
+
+@pytest.mark.parametrize(
+        ("tokens", "err_msg"),
+        [
+            (
+                [
+                    Token(
+                        value="we",
+                        type=TokenType.STAR,
+                        column=4
+                    )
+                ],
+                "SyntaxMathError at column 4: invalid literal: 'we'"
+            ),
+
+            (
+                [
+                    Token(
+                        value="2",
+                        type=TokenType.INT,
+                        column=4
+                    ),
+
+                    Token(
+                        value="4",
+                        type=TokenType.INT,
+                        column=6
+                    )
+                ],
+                "SyntaxMathError at column 6: can not define more than one expression, got more."
+            )
+        ]
+)
+def test_raising_errors(tokens, err_msg):
+    with pytest.raises(SyntaxMathError) as exc:
+        Parser(tokens=tokens).parse()
+
+    assert str(exc.value) == err_msg

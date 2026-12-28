@@ -1,4 +1,5 @@
 from math_interpreter.core.tokens import Token, TokenType
+from math_interpreter.core.errors import SyntaxMathError
 from math_interpreter.core.ast import (
     Line,
     IntLiteral,
@@ -32,8 +33,18 @@ class Parser:
         self.position = 0
 
     def parse(self):
+        expression = []
+
+        while (not self.is_at_end()) and self.current.type != TokenType.EOL:
+            expression.append(self.parse_expr())
+
+        if len(expression) != 1:
+            raise SyntaxMathError.more_than_one_expression(
+                column=expression[-1].column.column
+            )
+
         return Line(
-            expression=self.parse_expr()
+            expression=expression[0]
         )
 
     def parse_expr(self):
@@ -77,6 +88,12 @@ class Parser:
                 self.advance()
                 return token
 
+            case _:
+                raise SyntaxMathError.invalid_literal(
+                    column=self.current.column,
+                    literal=self.current.value
+                )
+
     def parse_int(self):
         return IntLiteral(
             column=ColumnLocation(self.current.column),
@@ -108,7 +125,7 @@ class Parser:
         return None if self.is_at_end() else self.tokens[self.position]
 
     def is_at_end(self):
-        return self.position == len(self.tokens)
+        return self.position >= len(self.tokens)
 
     def advance(self):
         if self.is_at_end():
