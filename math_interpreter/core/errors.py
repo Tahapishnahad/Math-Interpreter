@@ -62,3 +62,7 @@ class SyntaxMathError(MainMathError):
     @classmethod
     def more_than_one_expression(cls, column):
         return cls(f"can not define more than one expression, got more.", column)
+
+    @classmethod
+    def invalid_literal(cls, column, literal):
+        return cls(f"invalid literal: {literal!r}", column)
