@@ -80,3 +80,7 @@ class RuntimeMathError(MainMathError):
 
     def __init__(self, message, column):
         super().__init__(message, column)
+
+    @classmethod
+    def division_by_zero(cls, column):
+        return cls("Division by zero.", column)

@@ -97,3 +97,13 @@ def test_runtime_math_error():
     assert isinstance(error.message, str)
     assert isinstance(error.column, int)
     assert str(error) == "RuntimeMathError at column 2: ERR MSG"
+
+def test_runtime_math_devision_by_zero():
+    error = RuntimeMathError.division_by_zero(
+        column=2
+    )
+
+    assert isinstance(error, RuntimeMathError)
+    assert isinstance(error.message, str)
+    assert isinstance(error.column, int)
+    assert str(error) == "RuntimeMathError at column 2: Division by zero."
