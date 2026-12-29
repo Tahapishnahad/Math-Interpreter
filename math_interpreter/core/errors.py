@@ -66,3 +66,17 @@ class SyntaxMathError(MainMathError):
     @classmethod
     def invalid_literal(cls, column, literal):
         return cls(f"invalid literal: {literal!r}", column)
+
+
+class RuntimeMathError(MainMathError):
+    """
+    Class for raising errors who will be raised in runtime.
+    For Instance:
+        '2 / 0' -> raises devision by zero.
+
+    Parent Class:
+        MainMathError
+    """
+
+    def __init__(self, message, column):
+        super().__init__(message, column)

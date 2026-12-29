@@ -1,7 +1,8 @@
 from math_interpreter.core.errors import (
     MainMathError,
     LexicalMathError,
-    SyntaxMathError
+    SyntaxMathError,
+    RuntimeMathError
 )
 
 
@@ -84,3 +85,15 @@ def test_syntax_math_error_invalid_literal():
     assert isinstance(error.message, str)
     assert isinstance(error.column, int)
     assert str(error) == "SyntaxMathError at column 12: invalid literal: 'e'"
+
+
+def test_runtime_math_error():
+    error = RuntimeMathError(
+        message="ERR MSG",
+        column=2
+    )
+
+    assert isinstance(error, RuntimeMathError)
+    assert isinstance(error.message, str)
+    assert isinstance(error.column, int)
+    assert str(error) == "RuntimeMathError at column 2: ERR MSG"
