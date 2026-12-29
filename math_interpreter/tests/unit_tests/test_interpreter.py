@@ -81,3 +81,12 @@ def test_execute_expression_nested_binary(interpreter):
     )
 
     assert interpreter.execute_expression(expr=expr) == 20
+
+
+def test_execute_expression_unary(interpreter):
+    expr = unary(
+        operator=TokenType.MINUS,
+        operand=int(6)
+    )
+
+    assert interpreter.execute_expression(expr=expr) == -6

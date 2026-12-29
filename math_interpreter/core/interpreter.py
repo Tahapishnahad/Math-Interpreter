@@ -5,7 +5,8 @@ from math_interpreter.core.ast import (
     Line,
     IntLiteral,
     FloatLiteral,
-    BinaryExpression
+    BinaryExpression,
+    UnaryExpression
 )
 
 class Interpreter:
@@ -50,3 +51,9 @@ class Interpreter:
                         )
 
                     return left % right
+
+        elif isinstance(expr, UnaryExpression):
+            operand = self.execute_expression(expr=expr.operand)
+
+            if expr.operator == TokenType.MINUS:
+                return -operand
