@@ -1,3 +1,5 @@
+import pytest
+
 from math_interpreter.core.interpreter import Interpreter
 from math_interpreter.core.tokens import TokenType
 from math_interpreter.core.ast import (
@@ -38,17 +40,20 @@ def binary(left: Expression, operator: TokenType, right: Expression):
 def unary(operator: TokenType, operand: Expression):
     return UnaryExpression(operator=operator, operand=operand, column=column())
 
+
+@pytest.fixture
+def interpreter():
+    return Interpreter()
+
 # tests
 
-def test_execute_expression_int():
+def test_execute_expression_int(interpreter):
     expr = int(2)
-    interpreter = Interpreter()
 
     assert interpreter.execute_expression(expr=expr) == 2
 
 
-def test_execute_expression_float():
+def test_execute_expression_float(interpreter):
     expr = float(2.13)
-    interpreter = Interpreter()
 
     assert interpreter.execute_expression(expr=expr) == 2.13
