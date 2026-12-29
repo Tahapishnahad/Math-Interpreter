@@ -37,3 +37,11 @@ def binary(left: Expression, operator: TokenType, right: Expression):
 
 def unary(operator: TokenType, operand: Expression):
     return UnaryExpression(operator=operator, operand=operand, column=column())
+
+# tests
+
+def test_execute_expression_int():
+    expr = int(2)
+    interpreter = Interpreter()
+
+    assert interpreter.execute_expression(expr=expr) == 2
