@@ -14,7 +14,7 @@ from math_interpreter.core.ast import (
 
 # helper
 def line(expression: Expression):
-    Line(
+    return Line(
         expression=expression
     )
 
@@ -102,3 +102,15 @@ def test_execute_expression_nested_unary(interpreter):
     )
 
     assert interpreter.execute_expression(expr=expr) == 4
+
+
+def test_execute_line(interpreter):
+    line_ast = line(
+        expression=binary(
+            left=int(2),
+            operator=TokenType.PLUS,
+            right=int(4)
+        )
+    )
+
+    assert interpreter.execute_line(line=line_ast) == 6
