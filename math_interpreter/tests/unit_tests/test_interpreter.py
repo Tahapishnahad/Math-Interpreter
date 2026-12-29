@@ -1,6 +1,7 @@
 from math_interpreter.core.interpreter import Interpreter
 from math_interpreter.core.tokens import TokenType
 from math_interpreter.core.ast import (
+    ColumnLocation,
     Line, 
     Expression,
     IntLiteral,
@@ -16,17 +17,23 @@ def line(expression: Expression):
     )
 
 
+def column(column: int = 1):
+    return ColumnLocation(column=column)
+
+
 def int(value: int):
-    return IntLiteral(value=value)
+    return IntLiteral(value=value, column=column())
 
 
 def float(value: float):
-    return FloatLiteral(value=value)
+    return FloatLiteral(value=value, column=column())
 
 
 def binary(left: Expression, operator: TokenType, right: Expression):
-    return BinaryExpression(left=left, operator=operator, right=right)
+    return BinaryExpression(
+        left=left, operator=operator, right=right, column=column()
+    )
 
 
 def unary(operator: TokenType, operand: Expression):
-    return UnaryExpression(operator=operator, operand=operand)
+    return UnaryExpression(operator=operator, operand=operand, column=column())
