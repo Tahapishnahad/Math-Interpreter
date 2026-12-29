@@ -32,6 +32,9 @@ class Interpreter:
                 case TokenType.MINUS:
                     return left - right
 
+                case TokenType.STAR:
+                    return left * right
+
                 case TokenType.SLASH:
                     if right == 0:
                         raise RuntimeMathError.division_by_zero(
