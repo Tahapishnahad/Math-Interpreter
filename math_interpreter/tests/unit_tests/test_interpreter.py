@@ -67,3 +67,17 @@ def test_execute_expression_binary(interpreter):
     )
 
     assert interpreter.execute_expression(expr=expr) == 6
+
+
+def test_execute_expression_nested_binary(interpreter):
+    expr = binary(
+        left=binary(
+            left=int(2),
+            operator=TokenType.PLUS,
+            right=int(3)
+        ),
+        operator=TokenType.STAR,
+        right=int(4)
+    )
+
+    assert interpreter.execute_expression(expr=expr) == 20
