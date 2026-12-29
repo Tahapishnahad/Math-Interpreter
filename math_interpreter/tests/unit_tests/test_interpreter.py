@@ -1,5 +1,12 @@
 from math_interpreter.core.interpreter import Interpreter
-from math_interpreter.core.ast import Line, Expression
+from math_interpreter.core.ast import (
+    Line, 
+    Expression,
+    IntLiteral,
+    FloatLiteral,
+    BinaryExpression,
+    UnaryExpression
+)
 
 # helper
 def line(expression: Expression):
@@ -8,3 +15,5 @@ def line(expression: Expression):
     )
 
 
+def int(value: int):
+    return IntLiteral(value=value)
