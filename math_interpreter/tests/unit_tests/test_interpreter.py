@@ -45,3 +45,10 @@ def test_execute_expression_int():
     interpreter = Interpreter()
 
     assert interpreter.execute_expression(expr=expr) == 2
+
+
+def test_execute_expression_float():
+    expr = float(2.13)
+    interpreter = Interpreter()
+
+    assert interpreter.execute_expression(expr=expr) == 2.13
