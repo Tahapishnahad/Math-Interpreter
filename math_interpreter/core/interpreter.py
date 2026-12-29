@@ -10,8 +10,8 @@ from math_interpreter.core.ast import (
 
 class Interpreter:
 
-    def execute_line(self):
-        return self.execute_expression(self.line.expression)
+    def execute_line(self, line: Line):
+        return self.execute_expression(line.expression)
 
     def execute_expression(self, expr: Expression):
         if (
