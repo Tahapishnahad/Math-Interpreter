@@ -57,3 +57,13 @@ def test_execute_expression_float(interpreter):
     expr = float(2.13)
 
     assert interpreter.execute_expression(expr=expr) == 2.13
+
+
+def test_execute_expression_binary(interpreter):
+    expr = binary(
+        left=int(2),
+        operator=TokenType.PLUS,
+        right=int(4)
+    )
+
+    assert interpreter.execute_expression(expr=expr) == 6
