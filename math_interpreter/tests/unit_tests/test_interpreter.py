@@ -90,3 +90,15 @@ def test_execute_expression_unary(interpreter):
     )
 
     assert interpreter.execute_expression(expr=expr) == -6
+
+
+def test_execute_expression_nested_unary(interpreter):
+    expr = unary(
+        operator=TokenType.MINUS,
+        operand=unary(
+            operator=TokenType.MINUS,
+            operand=int(4)
+        )
+    )
+
+    assert interpreter.execute_expression(expr=expr) == 4
