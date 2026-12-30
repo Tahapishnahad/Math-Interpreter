@@ -11,7 +11,6 @@ def main():
             print(executing_expression(user_expr))
         except MainMathError as e:
             print(str(e))
-            break
 
 def executing_expression(source: str):
     lexer = Lexer(source=source)
