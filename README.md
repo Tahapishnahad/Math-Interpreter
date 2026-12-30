@@ -18,3 +18,8 @@ pip install -r requirements.txt
 ```
 python main.py
 ```
+
+## Features
+- Calculating main calculations in math
+- Special errors
+- Complete lexer, parser and interpreter
